@@ -80,7 +80,7 @@ copy_file() {
 # ---------------------------------------------------------------------------
 if [[ ! -d "${STANDARDS_SRC}" ]]; then
     error "Standards directory not found: ${STANDARDS_SRC}"
-    error "Run this script from the backend-dev-standards repository."
+    error "Run this script from the company-backend-standards repository."
     exit 1
 fi
 

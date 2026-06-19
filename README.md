@@ -9,7 +9,7 @@ Works with **Cursor** and **GitHub Copilot** (VS Code, JetBrains, GitHub.com) fr
 ## Repository Structure
 
 ```text
-backend-dev-standards/
+company-backend-standards/
 ├── standards/                  # Authoritative standards documents
 │   ├── springboot.md
 │   ├── architecture.md
@@ -25,23 +25,43 @@ backend-dev-standards/
 │   ├── springboot.instructions.md  # GitHub Copilot path-specific (Java/Spring)
 │   └── AGENTS.md                   # Universal agent file (all AI tools)
 ├── scripts/
+│   ├── common.sh               # Shared config for init.sh and update.sh
 │   ├── init.sh                 # First-time installation
 │   └── update.sh               # Standards update with diff detection
 └── README.md
 ```
 
+**GitHub:** https://github.com/mallesh-softech/company-backend-standards
+
 ## Quick Start
 
-### Install into a Spring Boot project
+### Step 1 — Clone the standards repository
 
 ```bash
-# From the backend-dev-standards repository
-./scripts/init.sh /path/to/your-service
+git clone https://github.com/mallesh-softech/company-backend-standards.git
+```
+
+### Step 2 — Install into a Spring Boot project
+
+```bash
+# Install into another project
+company-backend-standards/scripts/init.sh /path/to/candidate-service
 
 # Or install into the current directory
 cd /path/to/candidate-service
-/path/to/backend-dev-standards/scripts/init.sh
+/path/to/company-backend-standards/scripts/init.sh .
 ```
+
+### Step 3 — Commit installed files in the service project
+
+```bash
+cd /path/to/candidate-service
+git add .ai-standards .cursor .github AGENTS.md
+git commit -m "Add company backend standards"
+git push
+```
+
+After this, Cursor and Copilot read standards automatically — no manual setup per developer.
 
 ### Result in your service
 
@@ -67,13 +87,13 @@ candidate-service/
 
 ```bash
 # Update changed files only
-./scripts/update.sh /path/to/your-service
+company-backend-standards/scripts/update.sh /path/to/your-service
 
 # Force overwrite all files
-./scripts/update.sh --force /path/to/your-service
+company-backend-standards/scripts/update.sh --force /path/to/your-service
 
 # Preview what would change
-./scripts/update.sh --dry-run /path/to/your-service
+company-backend-standards/scripts/update.sh --dry-run /path/to/your-service
 ```
 
 ## Script Options
@@ -369,7 +389,7 @@ The shell scripts (Phase 1) remain supported indefinitely for projects that pref
 
 ## Comparison with Frontend Standards
 
-| Aspect | Frontend (`@company/frontend-standards`) | Backend (`backend-dev-standards`) |
+| Aspect | Frontend (`@company/frontend-standards`) | Backend (`company-backend-standards`) |
 |--------|------------------------------------------|-----------------------------------|
 | Distribution | npm package | Git repo + shell scripts (→ plugins later) |
 | Install command | `npm install @company/frontend-standards` | `./scripts/init.sh` |

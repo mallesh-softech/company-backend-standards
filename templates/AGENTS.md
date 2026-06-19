@@ -1,6 +1,6 @@
 # Company Backend Standards
 
-This project uses company Spring Boot backend standards installed from `backend-dev-standards`.
+This project uses company Spring Boot backend standards installed from [company-backend-standards](https://github.com/mallesh-softech/company-backend-standards).
 
 All AI agents (Cursor, GitHub Copilot, and others) must follow the standards in `.ai-standards/`.
 
