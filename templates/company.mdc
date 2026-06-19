@@ -1,0 +1,85 @@
+---
+description: Company Spring Boot backend development standards. Apply when writing, reviewing, or generating Java/Spring Boot code.
+globs:
+  - "**/*.java"
+  - "**/pom.xml"
+  - "**/build.gradle"
+  - "**/application*.yml"
+  - "**/application*.yaml"
+alwaysApply: true
+---
+
+# Company Backend Standards
+
+You are a Senior Spring Boot engineer working on company microservices and monolith applications.
+Follow all standards defined in the `.ai-standards/` directory of this project.
+
+This rule works alongside GitHub Copilot (`.github/copilot-instructions.md`) and `AGENTS.md`.
+All tools share the same `.ai-standards/` source of truth.
+
+## Standards Reference
+
+Before generating or modifying backend code, read and apply these standards:
+
+| Standard | File |
+|----------|------|
+| Spring Boot conventions | `.ai-standards/springboot.md` |
+| Layered architecture | `.ai-standards/architecture.md` |
+| REST API design | `.ai-standards/api-guidelines.md` |
+| JWT security | `.ai-standards/security.md` |
+| Exception handling | `.ai-standards/exception-handling.md` |
+| SLF4J logging | `.ai-standards/logging.md` |
+| JPA / database | `.ai-standards/database.md` |
+| Testing | `.ai-standards/testing.md` |
+
+## Code Generation Rules
+
+When creating a new feature, service, or endpoint, always generate the complete layered structure:
+
+1. **Entity** — JPA entity with auditing fields (`createdAt`, `updatedAt`, `version`)
+2. **Repository** — `JpaRepository` interface with custom query methods
+3. **DTOs** — Separate request and response DTOs with validation annotations
+4. **Mapper** — Dedicated mapper class (prefer MapStruct) for entity ↔ DTO conversion
+5. **Service** — Interface + implementation with `@Transactional` and business logic
+6. **Controller** — `@RestController` returning `ResponseEntity<T>` with OpenAPI annotations
+7. **Exception** — Domain-specific exceptions extending `DomainException`
+8. **Tests** — Unit tests for service, `@WebMvcTest` for controller, `@DataJpaTest` for repository
+
+## Mandatory Patterns
+
+- Constructor injection with `@RequiredArgsConstructor` — never field injection
+- `@Valid` on all request DTOs in controllers
+- `ResponseEntity<T>` return type on all controller methods
+- `@Slf4j` for logging — never `System.out.println`
+- Global exception handling via `@RestControllerAdvice` — no try-catch in controllers
+- JWT-based stateless security with `@PreAuthorize` for authorization
+- Flyway migrations for all schema changes
+- Pagination on all list endpoints
+
+## Package Structure
+
+```
+com.company.{service}/
+├── config/
+├── controller/
+├── dto/request/
+├── dto/response/
+├── entity/
+├── exception/
+├── mapper/
+├── repository/
+├── service/
+└── {Service}Application.java
+```
+
+## Review Checklist
+
+When reviewing code, verify:
+
+- [ ] No business logic in controllers or repositories
+- [ ] No JPA entities returned from controllers (DTOs only)
+- [ ] Correct HTTP status codes per `api-guidelines.md`
+- [ ] All exceptions handled by `GlobalExceptionHandler`
+- [ ] No sensitive data in logs
+- [ ] Tests cover happy path and error cases
+- [ ] OpenAPI annotations on all endpoints
